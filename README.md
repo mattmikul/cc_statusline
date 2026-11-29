@@ -20,14 +20,20 @@ Note: this endpoint is undocumented and may change. Once Anthropic exposes quota
 
 ## Install
 
-1. Clone or copy `statusline.sh` to a permanent location.
+Clone (or copy) the repo to a permanent location, then run the installer:
 
-2. Add to `~/.claude/settings.json`:
+```sh
+./install.sh
+```
+
+It checks prerequisites, backs up your existing `~/.claude/settings.json`, and merges in the `statusLine` entry pointing at this repo's `statusline.sh` — all other settings are preserved. To uninstall, delete the `statusLine` key from `~/.claude/settings.json` (or restore the `.bak` file the installer created).
+
+Equivalent manual edit to `~/.claude/settings.json`:
 
 ```json
 "statusLine": {
   "type": "command",
-  "command": "bash ~/code/cc_statusline/statusline.sh"
+  "command": "bash /path/to/cc_statusline/statusline.sh"
 }
 ```
 
